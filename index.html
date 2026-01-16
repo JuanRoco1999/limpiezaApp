@@ -369,8 +369,8 @@
     <section class="panel" style="margin-top: 16px;">
       <div class="legend">
         <span class="badge">Diario: platos al mediodía</span>
-        <span class="badge">Martes y viernes: pisos</span>
-        <span class="badge">Lunes, jueves y sábado: baños</span>
+        <span class="badge">Lunes, miércoles y viernes: pisos</span>
+        <span class="badge">Martes y sábado: baños</span>
         <span class="badge">Ausente → pasa al día siguiente y queda deudor</span>
       </div>
     </section>
@@ -385,8 +385,8 @@
 
     const taskCatalog = [
       { id: "platos", nombre: "Lavar los platos", tipo: "diario", hora: "Mediodía", color: "var(--accent-2)" },
-      { id: "pisos", nombre: "Lavar los pisos", tipo: "semanal", dias: [1, 4], hora: "Cualquier hora", color: "var(--accent)" }, // martes y viernes
-      { id: "banos", nombre: "Limpiar los baños", tipo: "semanal", dias: [0, 3, 5], hora: "Cualquier hora", color: "var(--accent)" } // lunes, jueves, sábado
+      { id: "pisos", nombre: "Lavar los pisos", tipo: "semanal", dias: [0, 2, 4], hora: "Cualquier hora", color: "var(--accent)" }, // lunes, miércoles y viernes
+      { id: "banos", nombre: "Limpiar los baños", tipo: "semanal", dias: [1, 5], hora: "Cualquier hora", color: "var(--accent)" } // martes y sábado
     ];
 
     const storageKey = "limpieza-app-v1";
