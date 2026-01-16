@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuaderno de Limpieza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1f2a;
+      --panel: #0f2f3d;
+      --muted: #5b7684;
+      --text: #e9f1f5;
+      --accent: #f59f00;
+      --accent-2: #2dd4bf;
+      --danger: #f43f5e;
+      --border: rgba(233, 241, 245, 0.08);
+      --card: rgba(255, 255, 255, 0.04);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px at 10% 20%, rgba(45, 212, 191, 0.12), transparent),
+                  radial-gradient(1200px at 90% 10%, rgba(245, 159, 0, 0.12), transparent),
+                  linear-gradient(135deg, #0a2a3a, #0b1f2a 50%, #07151f);
+      color: var(--text);
+      font-family: "Work Sans", system-ui, -apple-system, sans-serif;
+      padding: 24px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+    }
+
+    header.hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.26), rgba(245, 159, 0, 0.5));
+      display: grid;
+      place-items: center;
+      color: #0b1f2a;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Space Grotesk", "Work Sans", system-ui, sans-serif;
+      font-size: clamp(28px, 4vw, 38px);
+      letter-spacing: -0.02em;
+    }
+
+    p.subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .week-nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .pill:hover {
+      border-color: rgba(233, 241, 245, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .pill.secondary {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .accent { color: var(--accent); }
+    .muted { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .grid.two {
+        grid-template-columns: 1.2fr 1fr;
+      }
+      .grid.days {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .grid.days {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    section.panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      font-family: "Space Grotesk", "Work Sans", sans-serif;
+    }
+
+    .members {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .task-rule {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task-rule:last-child { border-bottom: none; }
+
+    .task-rule .name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .task-rule .freq {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-card header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .day-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .date-small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .task {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .task-meta .badge {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(233, 241, 245, 0.12);
+    }
+
+    .task-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: opacity 0.15s ease, transform 0.1s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: rgba(233, 241, 245, 0.2); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn.done { background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.4); }
+    .btn.defer { background: rgba(245, 159, 0, 0.12); border-color: rgba(245, 159, 0, 0.35); color: #fcdba1; }
+    .state {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      border: 1px solid var(--border);
+    }
+
+    .state.done { color: #bbf7d0; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.3); }
+    .state.pending { color: #fcdba1; background: rgba(245, 159, 0, 0.12); border-color: rgba(245, 159, 0, 0.28); }
+    .state.deferred { color: #fda4af; background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.28); }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <div class="title">
+          <div class="logo">LC</div>
+          <div>
+            <h1>Cuaderno de Limpieza</h1>
+            <p class="subtitle">Quién hace qué cada día, con pases automáticos si alguien falta.</p>
+          </div>
+        </div>
+      </div>
+      <div class="week-nav">
+        <button class="pill secondary" id="prevWeek">← Semana anterior</button>
+        <div class="badge" id="weekLabel"></div>
+        <button class="pill secondary" id="nextWeek">Semana siguiente →</button>
+      </div>
+    </header>
+
+    <div class="grid two">
+      <section class="panel">
+        <h2>Equipo</h2>
+        <div class="members" id="memberList"></div>
+      </section>
+      <section class="panel">
+        <h2>Rutina base</h2>
+        <div id="rules"></div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top: 16px;">
+      <div class="legend">
+        <span class="badge">Diario: platos al mediodía</span>
+        <span class="badge">Martes y viernes: pisos</span>
+        <span class="badge">Lunes, jueves y sábado: baños</span>
+        <span class="badge">Ausente → pasa al día siguiente y queda deudor</span>
+      </div>
+    </section>
+
+    <section style="margin-top: 16px;">
+      <div class="grid days" id="weekGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const members = ["Juan", "Tiziana", "Agustina"];
+
+    const taskCatalog = [
+      { id: "platos", nombre: "Lavar los platos", tipo: "diario", hora: "Mediodía", color: "var(--accent-2)" },
+      { id: "pisos", nombre: "Lavar los pisos", tipo: "semanal", dias: [1, 4], hora: "Cualquier hora", color: "var(--accent)" }, // martes y viernes
+      { id: "banos", nombre: "Limpiar los baños", tipo: "semanal", dias: [0, 3, 5], hora: "Cualquier hora", color: "var(--accent)" } // lunes, jueves, sábado
+    ];
+
+    const storageKey = "limpieza-app-v1";
+
+    const state = loadState();
+    let weekStart = mondayOf(new Date());
+
+    function mondayOf(date) {
+      const d = new Date(date);
+      const day = (d.getDay() + 6) % 7;
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - day);
+      return d;
+    }
+
+    function dateKey(date) {
+      const d = new Date(date);
+      d.setHours(0, 0, 0, 0);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn("No se pudo cargar estado", e);
+      }
+      return { statuses: {}, carryOver: {} };
+    }
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function absoluteDayIndex(date) {
+      const utc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+      return Math.floor(utc / 86400000);
+    }
+
+    function assignMember(task, date) {
+      const offsets = { platos: 0, pisos: 1, banos: 2 };
+      const idx = absoluteDayIndex(date) + (offsets[task.id] || 0);
+      return members[idx % members.length];
+    }
+
+    function isScheduled(task, date) {
+      if (task.tipo === "diario") return true;
+      const weekday = (date.getDay() + 6) % 7; // 0 = lunes
+      return task.dias.includes(weekday);
+    }
+
+    function nextDate(date) {
+      const d = new Date(date);
+      d.setDate(d.getDate() + 1);
+      return d;
+    }
+
+    function makeKey(taskId, originDateKey) {
+      return `${taskId}::${originDateKey}`;
+    }
+
+    function getStatus(dayKey, assignmentKey) {
+      return state.statuses?.[dayKey]?.[assignmentKey] || { status: "pending" };
+    }
+
+    function setStatus(dayKey, assignmentKey, payload) {
+      if (!state.statuses[dayKey]) state.statuses[dayKey] = {};
+      state.statuses[dayKey][assignmentKey] = payload;
+      saveState();
+    }
+
+    function addCarry(targetDayKey, detail) {
+      if (!state.carryOver[targetDayKey]) state.carryOver[targetDayKey] = [];
+      const exists = state.carryOver[targetDayKey].some(item => item.originKey === detail.originKey);
+      if (!exists) {
+        state.carryOver[targetDayKey].push(detail);
+        saveState();
+      }
+    }
+
+    function clearCarryFor(originKey) {
+      Object.keys(state.carryOver).forEach(dayKey => {
+        state.carryOver[dayKey] = state.carryOver[dayKey].filter(item => item.originKey !== originKey);
+        if (state.carryOver[dayKey].length === 0) delete state.carryOver[dayKey];
+      });
+      saveState();
+    }
+
+    function buildAssignments(date) {
+      const list = [];
+      const dayKey = dateKey(date);
+
+      taskCatalog.forEach(task => {
+        if (isScheduled(task, date)) {
+          const assignmentKey = makeKey(task.id, dayKey);
+          list.push({
+            ...task,
+            assignedTo: assignMember(task, date),
+            dayKey,
+            originKey: assignmentKey,
+            carried: false,
+            fromDay: dayKey,
+            status: getStatus(dayKey, assignmentKey)
+          });
+        }
+      });
+
+      const carry = state.carryOver[dayKey] || [];
+      carry.forEach(item => {
+        const task = taskCatalog.find(t => t.id === item.taskId);
+        if (!task) return;
+        list.unshift({
+          ...task,
+          assignedTo: item.debtor,
+          dayKey,
+          originKey: item.originKey,
+          carried: true,
+          fromDay: item.fromDay,
+          status: getStatus(dayKey, item.originKey)
+        });
+      });
+
+      return list;
+    }
+
+    function formatDay(date) {
+      return date.toLocaleDateString("es-ES", { weekday: "long", month: "short", day: "numeric" });
+    }
+
+    function formatWeekLabel(start) {
+      const end = new Date(start);
+      end.setDate(end.getDate() + 6);
+      const opts = { month: "short", day: "numeric" };
+      return `${start.toLocaleDateString("es-ES", opts)} — ${end.toLocaleDateString("es-ES", opts)}`;
+    }
+
+    function renderMembers() {
+      const holder = document.getElementById("memberList");
+      holder.innerHTML = "";
+      members.forEach(name => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.textContent = name;
+        holder.appendChild(chip);
+      });
+    }
+
+    function renderRules() {
+      const holder = document.getElementById("rules");
+      holder.innerHTML = "";
+      const daysText = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+      taskCatalog.forEach(task => {
+        const row = document.createElement("div");
+        row.className = "task-rule";
+        const bullet = document.createElement("div");
+        bullet.className = "badge";
+        bullet.style.borderColor = task.color;
+        bullet.style.color = task.color;
+        bullet.textContent = task.hora || "Día";
+
+        const info = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "name";
+        name.textContent = task.nombre;
+
+        const freq = document.createElement("div");
+        freq.className = "freq";
+        freq.textContent = task.tipo === "diario"
+          ? "Todos los días (mediodía)"
+          : `Días: ${task.dias.map(d => daysText[d]).join(", ")}`;
+
+        info.appendChild(name);
+        info.appendChild(freq);
+        row.appendChild(bullet);
+        row.appendChild(info);
+        holder.appendChild(row);
+      });
+    }
+
+    function renderWeek() {
+      document.getElementById("weekLabel").textContent = `Semana ${formatWeekLabel(weekStart)}`;
+      const grid = document.getElementById("weekGrid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < 7; i++) {
+        const dayDate = new Date(weekStart);
+        dayDate.setDate(dayDate.getDate() + i);
+        const dayKey = dateKey(dayDate);
+        const card = document.createElement("article");
+        card.className = "day-card";
+
+        const header = document.createElement("header");
+        const left = document.createElement("div");
+        left.innerHTML = `<div class="day-name">${formatDay(dayDate)}</div><div class="date-small">${dayKey}</div>`;
+        const right = document.createElement("div");
+        const stateBadge = document.createElement("span");
+        stateBadge.className = "badge";
+        stateBadge.textContent = `Día ${i + 1}`;
+        right.appendChild(stateBadge);
+        header.appendChild(left);
+        header.appendChild(right);
+        card.appendChild(header);
+
+        const assignments = buildAssignments(dayDate);
+        if (assignments.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "muted";
+          empty.textContent = "Día libre 🎉";
+          card.appendChild(empty);
+        } else {
+          assignments.forEach(item => card.appendChild(renderTask(item, dayDate)));
+        }
+
+        grid.appendChild(card);
+      }
+    }
+
+    function renderTask(item, date) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "task";
+      const meta = document.createElement("div");
+      meta.className = "task-top";
+
+      const title = document.createElement("div");
+      title.className = "task-title";
+      title.textContent = item.nombre;
+      meta.appendChild(title);
+
+      const status = document.createElement("div");
+      status.className = `state ${item.status.status}`;
+      status.textContent = item.status.status === "done"
+        ? "Hecho"
+        : item.status.status === "deferred"
+          ? "Pasó al siguiente"
+          : "Pendiente";
+      meta.appendChild(status);
+      wrapper.appendChild(meta);
+
+      const info = document.createElement("div");
+      info.className = "task-meta";
+      const who = document.createElement("span");
+      who.className = "badge";
+      who.textContent = `Responsable: ${item.assignedTo}`;
+      info.appendChild(who);
+
+      const when = document.createElement("span");
+      when.className = "badge";
+      when.textContent = item.hora || "Día";
+      info.appendChild(when);
+
+      if (item.carried) {
+        const carried = document.createElement("span");
+        carried.className = "badge";
+        carried.style.color = varAccent();
+        carried.textContent = `Arrastrado de ${item.fromDay}`;
+        info.appendChild(carried);
+      }
+
+      wrapper.appendChild(info);
+
+      const footer = document.createElement("div");
+      footer.className = "task-footer";
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const doneBtn = document.createElement("button");
+      doneBtn.className = "btn done";
+      doneBtn.textContent = item.status.status === "done" ? "Marcar como pendiente" : "Marcar hecho";
+      doneBtn.onclick = () => toggleDone(item);
+      actions.appendChild(doneBtn);
+
+      const deferBtn = document.createElement("button");
+      deferBtn.className = "btn defer";
+      deferBtn.textContent = "Ausente → pasar al siguiente";
+      deferBtn.disabled = item.status.status === "done" || item.status.status === "deferred";
+      deferBtn.onclick = () => handleAbsence(item, date);
+      actions.appendChild(deferBtn);
+
+      footer.appendChild(actions);
+
+      const tag = document.createElement("div");
+      tag.className = "muted";
+      tag.textContent = item.carried ? `Deudor: ${item.assignedTo}` : "Base de la rutina";
+      footer.appendChild(tag);
+
+      wrapper.appendChild(footer);
+      return wrapper;
+    }
+
+    function varAccent() {
+      const accent = document.documentElement;
+      return getComputedStyle(accent).getPropertyValue("--accent");
+    }
+
+    function toggleDone(item) {
+      const newState = item.status.status === "done" ? "pending" : "done";
+      setStatus(item.dayKey, item.originKey, { status: newState });
+      if (newState === "done") clearCarryFor(item.originKey);
+      renderWeek();
+    }
+
+    function handleAbsence(item, date) {
+      const currentDayKey = dateKey(date);
+      const targetDate = nextDate(date);
+      const targetKey = dateKey(targetDate);
+
+      addCarry(targetKey, {
+        taskId: item.id,
+        debtor: item.assignedTo,
+        originKey: item.originKey,
+        fromDay: currentDayKey
+      });
+      setStatus(currentDayKey, item.originKey, { status: "deferred", movedTo: targetKey });
+      renderWeek();
+    }
+
+    document.getElementById("prevWeek").addEventListener("click", () => {
+      weekStart.setDate(weekStart.getDate() - 7);
+      renderWeek();
+    });
+
+    document.getElementById("nextWeek").addEventListener("click", () => {
+      weekStart.setDate(weekStart.getDate() + 7);
+      renderWeek();
+    });
+
+    renderMembers();
+    renderRules();
+    renderWeek();
+  </script>
+</body>
+</html>
